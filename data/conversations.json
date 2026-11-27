@@ -1,0 +1,72 @@
+[
+    {
+        "id": "ca62d61a-ebbe-4a2a-9f24-9ed1b20db215",
+        "username": "student",
+        "date": "2026-11-27 12:16",
+        "messages": [
+            {
+                "role": "user",
+                "message": "Salut"
+            },
+            {
+                "role": "bot",
+                "message": "Buna ziua"
+            }
+        ]
+    },
+    {
+        "id": "1680c5f3-a68d-4b91-818d-51ee7731000a",
+        "username": "test1",
+        "date": "2026-11-27 12:19",
+        "messages": [
+            {
+                "role": "user",
+                "message": "salut"
+            },
+            {
+                "role": "bot",
+                "message": "Buna! Cum te pot ajuta?"
+            },
+            {
+                "role": "user",
+                "message": "cum te cheama?"
+            },
+            {
+                "role": "bot",
+                "message": "Sunt un chatbot creat in Python."
+            },
+            {
+                "role": "user",
+                "message": "ce poti face?"
+            },
+            {
+                "role": "bot",
+                "message": "Pot raspunde la intrebari folosind reguli predefinite."
+            },
+            {
+                "role": "user",
+                "message": "multumesc"
+            },
+            {
+                "role": "bot",
+                "message": "Cu placere!"
+            },
+            {
+                "role": "user",
+                "message": "0"
+            },
+            {
+                "role": "bot",
+                "message": "Nu cunosc raspunsul la aceasta intrebare."
+            },
+            {
+                "role": "user",
+                "message": "deconecteaza"
+            },
+            {
+                "role": "bot",
+                "message": "Nu cunosc raspunsul la aceasta intrebare."
+            }
+        ]
+    }
+]

@@ -2,53 +2,83 @@
 import json
 import random
 import unicodedata
+from pathlib import Path
 
 
-def load_rules():
-    # Citim regulile din fisierul JSON
-    with open("rules.json", "r", encoding="utf-8") as file:
-        return json.load(file)
+class Chatbot:
+    def __init__(self):
+        self.file = Path(__file__).parent / "data" / "rules.json"
+        self.load_rules()
 
+    def load_rules(self):
+        with open(self.file, "r", encoding="utf-8") as f:
+            data = json.load(f)
 
-def normalize_text(text):
-    # Transformam textul in litere mici
-    text = text.lower().strip()
+        self.rules = data["rules"]
+        self.default_answer = data["default_answer"]
 
-    # Eliminam diacriticele
-    text = unicodedata.normalize("NFD", text)
-    text = "".join(
-        char for char in text
-        if unicodedata.category(char) != "Mn"
-    )
+    def save_rules(self):
+        data = {
+            "rules": self.rules,
+            "default_answer": self.default_answer
+        }
 
-    return text
+        with open(self.file, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
 
+    def normalize(self, text):
+        text = text.lower().strip()
+        text = unicodedata.normalize("NFD", text)
 
-def get_response(message, data):
-    # Normalizam mesajul utilizatorului
-    message = normalize_text(message)
+        return "".join(
+            c for c in text
+            if not unicodedata.combining(c)
+        )
 
-    # Cautam intrebarea in lista de reguli
-    for rule in data["rules"]:
-        question = normalize_text(rule["question"])
+    def get_response(self, message):
+        message = self.normalize(message)
 
-        if message == question:
-            return random.choice(rule["answers"])
+        for rule in self.rules:
+            if message == self.normalize(rule["question"]):
+                return random.choice(rule["answers"])
 
-    # Raspuns pentru intrebarile necunoscute
-    return data["default_answer"]
+        return self.default_answer
 
+    def add_rule(self, question, answer):
+        question = self.normalize(question)
 
-def save_history(history):
-    # Salvam conversatia intr-un fisier JSON
-    with open("history.json", "w", encoding="utf-8") as file:
-        json.dump(history, file, ensure_ascii=False, indent=4)
+        if not question or not answer.strip():
+            return False
 
+        for rule in self.rules:
+            if self.normalize(rule["question"]) == question:
+                return False
 
-def load_history():
-    # Incarcam conversatia salvata anterior
-    try:
-        with open("history.json", "r", encoding="utf-8") as file:
-            return json.load(file)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
+        self.rules.append({
+            "question": question,
+            "answers": [answer]
+        })
+
+        self.save_rules()
+        return True
+
+    def edit_rule(self, question, new_answer):
+        if not new_answer.strip():
+            return False
+
+        for rule in self.rules:
+            if self.normalize(rule["question"]) == self.normalize(question):
+                rule["answers"] = [new_answer]
+                self.save_rules()
+                return True
+
+        return False
+
+    def delete_rule(self, question):
+        for rule in self.rules:
+            if self.normalize(rule["question"]) == self.normalize(question):
+                self.rules.remove(rule)
+                self.save_rules()
+                return True
+
+        return False

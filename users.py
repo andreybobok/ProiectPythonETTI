@@ -98,3 +98,17 @@ class UserManager:
                     return user
 
         return None
+
+    def delete_user(self, username):
+        username = username.strip().lower()
+
+        for user in self.users:
+            if user.username == username:
+                if user.get_role() == "admin":
+                    return False
+
+                self.users.remove(user)
+                self.save_users()
+                return True
+
+        return False

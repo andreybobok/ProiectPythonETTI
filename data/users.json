@@ -1,0 +1,26 @@
+[
+    {
+        "username": "student",
+        "password_hash": "585c3a83f43a09481a14164fa3b591c5cace2e09eff6b222d48c8882e31a4084",
+        "salt": "f875212df2754182c4964d5214650890",
+        "role": "user"
+    },
+    {
+        "username": "admin",
+        "password_hash": "3ac1aa0b4cf1c3d945a024106ce52168bb9080f86427aee17af57844450c9d9f",
+        "salt": "5d0eebdcd1d228d0af7a811d946ff1ea",
+        "role": "admin"
+    },
+    {
+        "username": "test1",
+        "password_hash": "b146cfb9c1c0116b4274bfa76ddb10d619497c78fb4c82581a74d3b03134b3cb",
+        "salt": "663bdd981d1b8621654ba13ae6d71899",
+        "role": "user"
+    },
+    {
+        "username": "test2",
+        "password_hash": "ed8c1f46953258b4b335620e4bcf843c40fb6bb9f24b7c21ce29aeca09216007",
+        "salt": "45ce576eca736e946c3ae435729c8e69",
+        "role": "user"
+    }
+]
